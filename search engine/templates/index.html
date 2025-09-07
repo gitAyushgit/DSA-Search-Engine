@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Search Engine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <i class="fas fa-search"></i>
+                    DSA Search Engine
+                </h1>
+                <p class="subtitle">Find the perfect coding problem for your next challenge</p>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <main class="main-content">
+            <div class="search-container">
+                <div class="search-box">
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="searchInput" placeholder="Search for problems (e.g., 'binary tree', 'dynamic programming', 'array')" class="search-input">
+                        <button id="searchBtn" class="search-button">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Filters -->
+                    <div class="filters">
+                        <select id="difficultyFilter" class="filter-select">
+                            <option value="">All Difficulties</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                        
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Suggestions -->
+                <div id="suggestions" class="suggestions"></div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="results-section" style="display: none;">
+                <div class="results-header">
+                    <h2 id="resultsTitle">Search Results</h2>
+                    <div class="results-stats">
+                        <span id="resultsCount">0 results</span>
+                        <span id="searchTime">in 0.000s</span>
+                    </div>
+                </div>
+
+                <div id="resultsContainer" class="results-container">
+                    <!-- Results will be populated here -->
+                </div>
+
+                <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Searching...</p>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>Ready to Search</h3>
+                <p>Enter a search term to find relevant coding problems</p>
+                <div class="example-searches">
+                    <span class="example-tag">binary tree</span>
+                    <span class="example-tag">dynamic programming</span>
+                    <span class="example-tag">array</span>
+                    <span class="example-tag">string</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 DSA Search Engine. Built with Flask, TF-IDF, and modern web technologies.</p>
+                <div class="footer-stats">
+                    <span id="totalProblems">Loading...</span> problems indexed
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Problem Modal -->
+    <div id="problemModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle"></h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="problem-info">
+                    <div class="problem-meta">
+                        <span id="modalDifficulty" class="difficulty-badge"></span>
+                        <span id="modalCategory" class="category-badge"></span>
+                        <span id="modalAcceptance" class="acceptance-badge"></span>
+                    </div>
+                    <div id="modalDescription" class="problem-description"></div>
+                    <div id="modalTags" class="problem-tags"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a id="modalLink" href="#" target="_blank" class="btn btn-primary">
+                    <i class="fas fa-external-link-alt"></i>
+                    View on LeetCode
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

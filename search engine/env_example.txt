@@ -1,0 +1,22 @@
+# DSA Search Engine Environment Configuration
+# Copy this file to .env and modify as needed
+
+# Flask Configuration
+SECRET_KEY=your-secret-key-here-change-in-production
+DEBUG=True
+
+# Database Configuration
+DATABASE_PATH=data/problems.json
+
+# Search Engine Configuration
+MAX_RESULTS=20
+MIN_SCORE_THRESHOLD=0.1
+
+# Scraping Configuration
+LEETCODE_BASE_URL=https://leetcode.com
+SCRAPING_DELAY=1
+MAX_RETRIES=3
+
+# Performance Configuration
+CACHE_TIMEOUT=3600
+SEARCH_TIMEOUT=0.5
